@@ -16,19 +16,25 @@ site is live at https://glacierbank.github.io and runs locally with
 
 ## 5 minute demo script
 
-1. Show the page with the training banner hidden from view (scroll it off, or
-   just cover the top of the screen for a second) and ask the class "is this
-   Glacier Bank?". Most will say yes, which is the whole point.
-2. Now scroll up and reveal the red **CYBERSECURITY TRAINING DEMO** banner, the
-   fake domain in the top bar (`glacierbank-online-secure.example`), and the
-   footer disclaimer. The look is real, the details are not.
-3. Type the fake username and password and click **Submit the Login**.
-4. The attacker console pops up and shows exactly what the page captured, plus
-   a timestamp and the browser string. Point out that on a real phishing site
-   this is the moment the attacker owns the account.
-5. Walk through the three red flags listed in the popup: the domain is wrong,
-   there was no real login so any password "worked", and the padlock is just
-   text on the page, not a certificate for the bank.
+1. Start on the lure email at `email.html`. Read the subject out loud, "Action
+   required: unusual sign-in detected", and ask the class what feels off. Point
+   out the threat and the 24 hour deadline that are there to rush them.
+2. Click **Verify My Account**. This drops you on the login page, which is the
+   whole trick: the email looks official and the link looks official.
+3. Before anyone reads the banner, ask "is this Glacier Bank?". Most will say
+   yes, which is the point.
+4. Now point out the red **CYBERSECURITY TRAINING DEMO** banner, the fake
+   domain in the top bar (`glacierbank-online-secure.example`), and the footer
+   disclaimer. The look is real, the details are not.
+5. Type a fake username and password and click **Submit the Login**. The page
+   then asks for a 6-digit two-factor code. Type any 6 digits and click
+   **Verify**. This is the part students do not expect.
+6. The attacker console pops up and shows the username, password, AND the 2FA
+   code, plus a timestamp. Make the point that a real kit relays that code in
+   seconds, so 2FA by itself does not save you here.
+7. Walk through the red flags listed in the popup, then click **Reveal phishing
+   red flags** (bottom right). It labels every tell on the page at once, so you
+   can recap without hunting for them. The same button works on the email page.
 
 So far so good. The payoff is that a page can look perfect and still be a trap,
 and the only reliable tell is the address bar.
