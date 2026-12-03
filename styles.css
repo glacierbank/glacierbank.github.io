@@ -1,0 +1,157 @@
+/* Glacier Bank training replica - classroom phishing-awareness demo.
+   Brand-style blue palette (approximation; not official brand assets). */
+
+:root {
+  --gb-navy: #003865;
+  --gb-blue: #00558c;
+  --gb-blue-light: #2f7fb5;
+  --gb-ice: #cfe4f2;
+  --gb-bg: #f4f7fa;
+  --gb-ink: #1a2733;
+  --gb-muted: #5a6b79;
+  --gb-accent: #e8a01e;
+  --warn-bg: #b00020;
+  --radius: 8px;
+  --shadow: 0 2px 10px rgba(0, 40, 80, 0.12);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--gb-ink);
+  background: var(--gb-bg);
+  line-height: 1.5;
+}
+
+.container { width: min(1120px, 92%); margin: 0 auto; }
+
+a { color: var(--gb-blue); }
+
+/* ---- Training banner ---- */
+.training-banner {
+  background: var(--warn-bg);
+  color: #fff;
+  text-align: center;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.training-banner strong { letter-spacing: 0.02em; }
+.training-banner u { text-decoration: underline; }
+
+/* ---- Utility bar ---- */
+.utility-bar { background: var(--gb-navy); color: #cdd9e3; font-size: 0.78rem; }
+.utility-inner { display: flex; justify-content: space-between; padding: 6px 0; }
+.skip-link { color: #cdd9e3; text-decoration: none; }
+.utility-fake-domain { font-family: ui-monospace, Menlo, Consolas, monospace; color: #9fd0a0; }
+
+/* ---- Header ---- */
+.site-header { background: var(--gb-blue); color: #fff; box-shadow: var(--shadow); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 20px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+.brand-mark { display: inline-flex; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+.brand-name { font-size: 1.5rem; font-weight: 700; letter-spacing: 0.01em; }
+.brand-sub { font-size: 0.72rem; color: var(--gb-ice); }
+.brand-sub em { color: #ffd98a; font-style: italic; }
+
+.main-nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.main-nav a { color: #eaf3fa; text-decoration: none; font-size: 0.95rem; }
+.main-nav a:hover { color: #fff; text-decoration: underline; }
+.nav-login { background: var(--gb-accent); color: #26200a !important; padding: 7px 16px; border-radius: var(--radius); font-weight: 600; }
+
+/* ---- Hero ---- */
+.hero {
+  position: relative;
+  background:
+    linear-gradient(135deg, rgba(0,56,101,0.86), rgba(0,85,140,0.72)),
+    linear-gradient(to top, #6ba3c9 0%, #b9d7ea 45%, #e8f2f9 100%);
+  color: #fff;
+  overflow: hidden;
+}
+/* Simple mountain silhouette so we do not need the bank's photography. */
+.hero-overlay {
+  position: absolute; inset: auto 0 0 0; height: 120px;
+  background:
+    linear-gradient(135deg, transparent 49%, rgba(255,255,255,0.14) 50%),
+    linear-gradient(225deg, transparent 49%, rgba(255,255,255,0.10) 50%);
+  clip-path: polygon(0 100%, 12% 42%, 22% 70%, 38% 18%, 52% 60%, 66% 30%, 82% 66%, 100% 38%, 100% 100%);
+  background-color: rgba(0, 40, 75, 0.35);
+  pointer-events: none;
+}
+.hero-inner { position: relative; display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 40px; padding: 56px 0 80px; align-items: start; }
+.hero-kicker { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; margin: 0 0 8px; color: var(--gb-ice); }
+.hero h1 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); margin: 0 0 12px; line-height: 1.12; }
+.hero-lede { font-size: 1.1rem; max-width: 34ch; color: #eaf3fa; }
+
+/* ---- Login card ---- */
+.login-card { background: #fff; color: var(--gb-ink); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; border-top: 4px solid var(--gb-accent); }
+.login-title { margin: 0 0 14px; font-size: 1.25rem; color: var(--gb-navy); }
+.login-tabs { display: flex; gap: 6px; margin-bottom: 16px; }
+.tab { flex: 1; padding: 8px; border: 1px solid #d3dde6; background: #eef3f7; border-radius: 6px 6px 0 0; cursor: pointer; font-size: 0.85rem; color: var(--gb-muted); }
+.tab.active { background: #fff; color: var(--gb-navy); font-weight: 600; border-bottom-color: #fff; }
+.login-card label { display: block; font-size: 0.8rem; font-weight: 600; margin: 10px 0 4px; color: var(--gb-muted); }
+.login-card input { width: 100%; padding: 10px 12px; border: 1px solid #c3d0db; border-radius: 6px; font-size: 1rem; }
+.login-card input:focus { outline: 2px solid var(--gb-blue-light); border-color: var(--gb-blue-light); }
+.login-links { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; font-size: 0.82rem; flex-wrap: wrap; }
+.login-note { font-size: 0.78rem; color: var(--gb-muted); margin: 14px 0 0; }
+.login-note em { color: var(--warn-bg); }
+
+/* ---- Buttons ---- */
+.btn { display: inline-block; border: none; border-radius: var(--radius); padding: 11px 18px; font-size: 1rem; font-weight: 600; cursor: pointer; text-decoration: none; text-align: center; }
+.btn-primary { background: var(--gb-blue); color: #fff; width: 100%; margin-top: 14px; }
+.btn-primary:hover { background: var(--gb-navy); }
+.btn-ghost { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.6); margin-top: 10px; }
+.btn-ghost:hover { background: rgba(255,255,255,0.25); }
+
+/* ---- Notice strip ---- */
+.notice-strip { background: var(--gb-ice); color: var(--gb-navy); font-size: 0.85rem; padding: 10px 0; text-align: center; }
+.notice-strip em { color: var(--gb-muted); }
+
+/* ---- Tools ---- */
+.tools { padding: 48px 0; }
+.section-title { text-align: center; color: var(--gb-navy); margin: 0 0 28px; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+.card h3 { margin: 0 0 8px; color: var(--gb-blue); font-size: 1.05rem; }
+.card p { margin: 0 0 12px; color: var(--gb-muted); font-size: 0.92rem; }
+
+/* ---- Footer ---- */
+.site-footer { background: var(--gb-navy); color: #cdd9e3; margin-top: 20px; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; padding: 40px 0; }
+.site-footer h4 { color: #fff; margin: 0 0 12px; font-size: 0.95rem; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+.site-footer li { margin-bottom: 7px; }
+.site-footer a { color: #cdd9e3; text-decoration: none; font-size: 0.9rem; }
+.site-footer a:hover { color: #fff; text-decoration: underline; }
+.footer-legal { border-top: 1px solid rgba(255,255,255,0.15); padding: 18px 0; font-size: 0.8rem; }
+.footer-legal p { margin: 4px 0; }
+.footer-disclaimer { color: #ffd98a; }
+
+/* ---- Capture overlay ("attacker view") ---- */
+.capture-overlay { position: fixed; inset: 0; background: rgba(5, 15, 25, 0.72); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+.capture-overlay[hidden] { display: none; }
+.capture-modal { background: #fff; border-radius: 10px; max-width: 560px; width: 100%; padding: 24px; box-shadow: 0 10px 40px rgba(0,0,0,0.4); }
+.capture-head { display: flex; justify-content: space-between; align-items: center; font-size: 1.2rem; font-weight: 700; color: var(--warn-bg); margin-bottom: 8px; }
+.capture-close { background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--gb-muted); line-height: 1; }
+.capture-explain { color: var(--gb-ink); font-size: 0.95rem; }
+.capture-terminal { background: #0c1a24; color: #6fe79a; font-family: ui-monospace, Menlo, Consolas, monospace; padding: 16px; border-radius: 6px; font-size: 0.9rem; white-space: pre-wrap; word-break: break-word; }
+.capture-flags { font-size: 0.9rem; color: var(--gb-ink); margin: 8px 0 18px; padding-left: 20px; }
+.capture-flags code { background: #eef3f7; padding: 1px 5px; border-radius: 4px; }
+.capture-modal .btn-primary { width: auto; margin-top: 0; }
+
+/* ---- Responsive ---- */
+@media (max-width: 760px) {
+  .hero-inner { grid-template-columns: 1fr; padding: 32px 0 60px; }
+  .header-inner { justify-content: center; }
+  .main-nav { justify-content: center; }
+}

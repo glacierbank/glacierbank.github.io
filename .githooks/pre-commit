@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs the project checks before every commit.
+# Enable once per clone with:  git config core.hooksPath .githooks
+exec make check

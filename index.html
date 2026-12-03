@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Keep this out of search engines: it is a training replica, not the real bank. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>TRAINING DEMO (not a real bank) :: Glacier Bank phishing-awareness replica</title>
+  <meta name="description" content="Classroom cybersecurity training replica. Not affiliated with Glacier Bank. Do not enter real credentials.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ============================================================= -->
+  <!-- TRAINING BANNER. Do not remove: the repo check requires it so -->
+  <!-- this page can never be mistaken for the real bank.            -->
+  <!-- ============================================================= -->
+  <div class="training-banner" role="alert">
+    <strong>&#9888; CYBERSECURITY TRAINING DEMO</strong>
+    <span>This is a fake phishing-awareness page for a class. It is <u>not</u> Glacier Bank and is not affiliated with it. <strong>Do not enter real passwords.</strong></span>
+  </div>
+
+  <!-- Utility bar -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <a class="skip-link" href="#login">Skip to Login</a>
+      <span class="utility-fake-domain">glacierbank-online-secure.example &#128274;</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Glacier Bank, Kalispell, MT (training replica)">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 32" width="44" height="30" role="img">
+            <polygon points="2,30 14,8 22,22 30,4 46,30" fill="#ffffff" opacity="0.92"/>
+            <polygon points="24,13 30,4 36,13" fill="#cfe4f2"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Glacier Bank</span>
+          <span class="brand-sub">Kalispell, MT &middot; <em>training replica</em></span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#" onclick="return demoNav(event)">Locations</a>
+        <a href="#" onclick="return demoNav(event)">Education</a>
+        <a href="#" onclick="return demoNav(event)">Contact</a>
+        <a href="#" onclick="return demoNav(event)">About</a>
+        <a href="#" onclick="return demoNav(event)">Community</a>
+        <a class="nav-login" href="#login">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="hero-kicker">Community starts here</p>
+        <h1>Banking built around the people of Montana.</h1>
+        <p class="hero-lede">Totally Free Checking, mobile deposit, and local lenders who know your name.</p>
+        <a class="btn btn-ghost" href="#login">Log in to Online Banking</a>
+      </div>
+
+      <!-- Online Banking Access panel -->
+      <aside class="login-card" id="login">
+        <h2 class="login-title">Online Banking Access</h2>
+        <div class="login-tabs" role="tablist">
+          <button class="tab active" type="button">Online Banking</button>
+          <button class="tab" type="button">Insight Treasury</button>
+        </div>
+        <!--
+          No action, no method, no network. Submit is handled entirely in
+          app.js and the values never leave the browser. The repo check
+          fails the build if this form ever gains an external action.
+        -->
+        <form id="login-form" autocomplete="off" novalidate>
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" inputmode="text"
+                 placeholder="Username" autocomplete="off" spellcheck="false">
+
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password"
+                 placeholder="Password" autocomplete="off">
+
+          <button class="btn btn-primary" type="submit">Submit the Login</button>
+
+          <div class="login-links">
+            <a href="#" onclick="return demoNav(event)">Forgot Password</a>
+            <a href="#" onclick="return demoNav(event)">Online Construction Manager</a>
+          </div>
+        </form>
+        <p class="login-note">Secure login &#128274; &mdash; <em>(this padlock is fake, and so is this page)</em></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FDIC notice strip -->
+  <div class="notice-strip">
+    <div class="container">FDIC-Insured &ndash; Backed by the full faith and credit of the U.S. Government. <em>(Replica text for realism only.)</em></div>
+  </div>
+
+  <!-- Helpful tools -->
+  <section class="tools">
+    <div class="container">
+      <h2 class="section-title">Helpful Tools &amp; Services</h2>
+      <div class="card-grid">
+        <article class="card"><h3>ATMs All Over!</h3><p>Surcharge-free access through the Allpoint network.</p><a href="#" onclick="return demoNav(event)">Info and Locations Map</a></article>
+        <article class="card"><h3>Mobile Check Deposit</h3><p>Tap. Snap. Deposit.</p><a href="#" onclick="return demoNav(event)">Learn More</a></article>
+        <article class="card"><h3>Totally Free Checking</h3><p>No minimum balance, no monthly fee.</p><a href="#" onclick="return demoNav(event)">Checking Accounts</a></article>
+        <article class="card"><h3>Real Estate Loans</h3><p>Local lenders, local decisions.</p><a href="#" onclick="return demoNav(event)">Meet a Lender</a></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#" onclick="return demoNav(event)">Terms &amp; Conditions</a></li>
+          <li><a href="#" onclick="return demoNav(event)">Privacy Notice</a></li>
+          <li><a href="#" onclick="return demoNav(event)">FDIC Notice</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#" onclick="return demoNav(event)">Locations</a></li>
+          <li><a href="#" onclick="return demoNav(event)">Careers</a></li>
+          <li><a href="#" onclick="return demoNav(event)">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Main Office</h4>
+        <p>123 Demo Street<br>Kalispell, MT 59900<br>555-000-0000 <em>(fake)</em></p>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <div class="container">
+        <p>Equal Housing Lender &middot; Member FDIC <em>(replica)</em></p>
+        <p class="footer-disclaimer"><strong>This site is a classroom cybersecurity training demonstration.</strong> It is not operated by or affiliated with Glacier Bank or Glacier Bancorp. All names and marks belong to their owners. Do not enter real account credentials.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Credential-capture "attacker view" overlay (populated client-side only) -->
+  <div class="capture-overlay" id="capture-overlay" hidden>
+    <div class="capture-modal" role="dialog" aria-modal="true" aria-labelledby="capture-title">
+      <div class="capture-head">
+        <span id="capture-title">&#128025; What the attacker just captured</span>
+        <button class="capture-close" type="button" id="capture-close" aria-label="Close">&times;</button>
+      </div>
+      <p class="capture-explain">You just "logged in" to a fake page. On a real phishing site, everything you typed would now be in the attacker's hands. Here is exactly what this page saw &mdash; and nothing was sent anywhere:</p>
+      <pre class="capture-terminal" id="capture-terminal"></pre>
+      <ul class="capture-flags">
+        <li>The address bar did <strong>not</strong> say <code>glacierbank.com</code>.</li>
+        <li>There was no real login &mdash; any username and password were "accepted".</li>
+        <li>The padlock icon was just text on the page, not a real certificate for the bank.</li>
+      </ul>
+      <button class="btn btn-primary" type="button" id="capture-reset">Try again</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
