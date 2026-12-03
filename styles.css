@@ -149,6 +149,56 @@ a { color: var(--gb-blue); }
 .capture-flags code { background: #eef3f7; padding: 1px 5px; border-radius: 4px; }
 .capture-modal .btn-primary { width: auto; margin-top: 0; }
 
+/* ---- Urgency bait line in the login card ---- */
+.login-urgency { background: #fff4e0; border: 1px solid #e8c37a; color: #8a5a00; font-size: 0.82rem; padding: 8px 10px; border-radius: 6px; margin: 0 0 14px; }
+
+/* ---- Fake mail client (lure email page) ---- */
+.mail-app { width: min(760px, 94%); margin: 24px auto 90px; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.mail-toolbar { display: flex; justify-content: space-between; align-items: center; background: #c62828; color: #fff; padding: 12px 18px; }
+.mail-logo { font-weight: 700; font-size: 1.1rem; }
+.mail-folder { font-size: 0.85rem; opacity: 0.9; }
+.mail-message { padding: 22px 24px; }
+.mail-subject { font-size: 1.3rem; margin: 0 0 14px; color: var(--gb-ink); }
+.mail-meta { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e3e9ef; padding-bottom: 12px; margin-bottom: 16px; flex-wrap: wrap; gap: 6px; }
+.mail-from-name { font-weight: 600; }
+.mail-from-addr { color: var(--gb-muted); font-size: 0.88rem; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.mail-date { color: var(--gb-muted); font-size: 0.85rem; }
+.mail-body p { margin: 0 0 14px; }
+.mail-cta { margin: 20px 0; }
+.mail-linkhint { background: #f4f7fa; border-left: 3px solid var(--warn-bg); padding: 10px 12px; font-size: 0.85rem; color: var(--gb-muted); }
+.mail-linkhint code { background: #e7edf3; padding: 1px 5px; border-radius: 4px; }
+.mail-signoff { font-size: 0.85rem; color: var(--gb-muted); }
+.mail-foot { width: min(760px, 94%); margin: 0 auto; text-align: center; font-size: 0.85rem; color: var(--gb-muted); }
+
+/* ---- Reveal toggle + red-flag annotations ---- */
+.reveal-toggle {
+  position: fixed; right: 16px; bottom: 16px; z-index: 60;
+  background: var(--gb-navy); color: #fff; border: 2px solid #fff;
+  border-radius: 999px; padding: 10px 18px; font-size: 0.9rem; font-weight: 600;
+  cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+}
+.reveal-toggle:hover { background: var(--gb-blue); }
+.reveal-toggle[aria-pressed="true"] { background: var(--warn-bg); }
+
+.pf-flag { position: relative; }
+body.reveal .pf-flag {
+  outline: 3px dashed var(--warn-bg);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+body.reveal .pf-flag::after {
+  content: attr(data-flag);
+  position: absolute;
+  left: 0; top: calc(100% + 6px);
+  background: var(--warn-bg); color: #fff;
+  font-size: 0.72rem; font-weight: 600; line-height: 1.3;
+  padding: 5px 8px; border-radius: 5px;
+  width: max-content; max-width: 240px;
+  z-index: 40;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+  pointer-events: none;
+}
+
 /* ---- Responsive ---- */
 @media (max-width: 760px) {
   .hero-inner { grid-template-columns: 1fr; padding: 32px 0 60px; }

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>TRAINING DEMO (not a real email) :: phishing lure example</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="training-banner" role="alert">
+    <strong>&#9888; CYBERSECURITY TRAINING DEMO</strong>
+    <span>This is a fake phishing email for a class. The sender and links are not real. <strong>Never trust an email like this.</strong></span>
+  </div>
+
+  <div class="mail-app">
+    <div class="mail-toolbar">
+      <span class="mail-logo">&#9993; Mail</span>
+      <span class="mail-folder">Inbox (1 unread)</span>
+    </div>
+
+    <article class="mail-message">
+      <h1 class="mail-subject">Action required: unusual sign-in detected</h1>
+      <div class="mail-meta">
+        <div>
+          <span class="mail-from-name">Glacier Bank Security</span>
+          <span class="mail-from-addr pf-flag" data-flag="Red flag: lookalike sender domain, not glacierbank.com">&lt;security@glacierbank-alerts.example&gt;</span>
+        </div>
+        <div class="mail-date">Today, 8:47 AM</div>
+      </div>
+
+      <div class="mail-body">
+        <p>Dear Valued Customer,</p>
+        <p class="pf-flag" data-flag="Red flag: fake urgency and a threat to rush you">We detected a sign-in to your Online Banking account from an unrecognized device. For your protection, access has been <strong>temporarily limited</strong>. You must verify your identity within <strong>24 hours</strong> or your account will be suspended.</p>
+        <p>Please confirm your information using the secure button below:</p>
+
+        <p class="mail-cta">
+          <a class="btn btn-primary" style="width:auto;display:inline-block" href="index.html">Verify My Account</a>
+        </p>
+
+        <p class="mail-linkhint pf-flag" data-flag="Red flag: the button text says one thing, the link goes somewhere else">
+          Button says <code>https://www.glacierbank.com/verify</code>,
+          but it actually points to <code>glacierbank-online-secure.example</code> (this demo's login page).
+        </p>
+
+        <p>Thank you,<br>Glacier Bank Online Security Team</p>
+        <p class="mail-signoff pf-flag" data-flag="Red flag: generic greeting, no name, no account details a real bank would know">This is an automated message. Please do not reply.</p>
+      </div>
+    </article>
+
+    <p class="mail-foot"><a href="index.html">&rarr; Continue to the fake login page</a> &middot; <strong>Training demonstration only.</strong> Not affiliated with Glacier Bank.</p>
+  </div>
+
+  <button class="reveal-toggle" id="reveal-toggle" type="button" aria-pressed="false">
+    &#128269; Reveal phishing red flags
+  </button>
+
+  <script src="app.js"></script>
+</body>
+</html>

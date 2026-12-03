@@ -23,7 +23,7 @@
   <div class="utility-bar">
     <div class="container utility-inner">
       <a class="skip-link" href="#login">Skip to Login</a>
-      <span class="utility-fake-domain">glacierbank-online-secure.example &#128274;</span>
+      <span class="utility-fake-domain pf-flag" data-flag="Red flag: this is not glacierbank.com">glacierbank-online-secure.example &#128274;</span>
     </div>
   </div>
 
@@ -67,6 +67,7 @@
       <!-- Online Banking Access panel -->
       <aside class="login-card" id="login">
         <h2 class="login-title">Online Banking Access</h2>
+        <p class="login-urgency pf-flag" data-flag="Red flag: fake urgency to rush you">&#9888; Your online banking session needs re-verification. Log in now to avoid a temporary hold on your account.</p>
         <div class="login-tabs" role="tablist">
           <button class="tab active" type="button">Online Banking</button>
           <button class="tab" type="button">Insight Treasury</button>
@@ -85,14 +86,14 @@
           <input id="password" name="password" type="password"
                  placeholder="Password" autocomplete="off">
 
-          <button class="btn btn-primary" type="submit">Submit the Login</button>
+          <button class="btn btn-primary pf-flag" data-flag="Red flag: no real login, any password is accepted" type="submit">Submit the Login</button>
 
           <div class="login-links">
             <a href="#" onclick="return demoNav(event)">Forgot Password</a>
             <a href="#" onclick="return demoNav(event)">Online Construction Manager</a>
           </div>
         </form>
-        <p class="login-note">Secure login &#128274; &mdash; <em>(this padlock is fake, and so is this page)</em></p>
+        <p class="login-note pf-flag" data-flag="Red flag: this padlock is just text, not a certificate">Secure login &#128274; <em>(this padlock is fake, and so is this page)</em></p>
       </aside>
     </div>
   </section>
@@ -143,9 +144,34 @@
       <div class="container">
         <p>Equal Housing Lender &middot; Member FDIC <em>(replica)</em></p>
         <p class="footer-disclaimer"><strong>This site is a classroom cybersecurity training demonstration.</strong> It is not operated by or affiliated with Glacier Bank or Glacier Bancorp. All names and marks belong to their owners. Do not enter real account credentials.</p>
+        <p><a href="email.html" style="color:#9fd0a0">Demo: see the phishing email that leads here &rarr;</a></p>
       </div>
     </div>
   </footer>
+
+  <!-- Instructor toggle: annotate every phishing tell on the page. -->
+  <button class="reveal-toggle" id="reveal-toggle" type="button" aria-pressed="false">
+    &#128269; Reveal phishing red flags
+  </button>
+
+  <!-- Fake MFA / one-time-code step (shown after the password). Client-side only. -->
+  <div class="capture-overlay" id="otp-overlay" hidden>
+    <div class="capture-modal" role="dialog" aria-modal="true" aria-labelledby="otp-title">
+      <div class="capture-head" style="color:var(--gb-navy)">
+        <span id="otp-title">&#128241; Two-factor verification</span>
+        <button class="capture-close" type="button" id="otp-close" aria-label="Close">&times;</button>
+      </div>
+      <p class="capture-explain">We sent a 6-digit security code to the phone ending in <strong>&bull;&bull;67</strong>. Enter it to finish signing in.</p>
+      <form id="otp-form" autocomplete="off" novalidate>
+        <label for="otp-code">One-time code</label>
+        <input id="otp-code" name="otp" type="text" inputmode="numeric" maxlength="6"
+               placeholder="6-digit code" autocomplete="off" spellcheck="false"
+               style="width:100%;padding:10px 12px;border:1px solid #c3d0db;border-radius:6px;font-size:1.2rem;letter-spacing:0.3em;text-align:center">
+        <button class="btn btn-primary" type="submit">Verify</button>
+      </form>
+      <p class="login-note" style="margin-top:12px">A real phishing kit relays this code to the attacker instantly, so they log in before it expires. 2FA by itself does not stop this.</p>
+    </div>
+  </div>
 
   <!-- Credential-capture "attacker view" overlay (populated client-side only) -->
   <div class="capture-overlay" id="capture-overlay" hidden>
